@@ -40,7 +40,8 @@ class Calculator:
             ('4', 2, 0), ('5', 2, 1), ('6', 2, 2), ('*', 2, 3),
             ('1', 3, 0), ('2', 3, 1), ('3', 3, 2), ('-', 3, 3),
             ('0', 4, 0), ('.', 4, 1), ('C', 4, 2), ('+', 4, 3),
-            ('=', 5, 0, 4)  # span 4 columns
+            ('(', 5, 0), (')', 5, 1), ('**', 5, 2),
+            ('=', 6, 0, 4)  # span 4 columns
         ]
         for btn_spec in buttons:
             text = btn_spec[0]
@@ -51,6 +52,8 @@ class Calculator:
                 action = self.calculate
             elif text == 'C':
                 action = self.clear
+            elif text == '**':
+                action = lambda: self.append('**')
             else:
                 action = lambda x=text: self.append(x)
             button = tk.Button(self.root, text=text, font=('Arial', 18),
