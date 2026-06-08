@@ -4,12 +4,10 @@ import re
 
 def evaluate(expression: str) -> str:
     """Evaluate a simple arithmetic expression.
-    Only digits, +, -, *, /, ., and parentheses allowed.
+    Only digits, +, -, *, /, ., parentheses, spaces, and exponentiation allowed.
     """
-    # Remove whitespace
-    expression = expression.replace(" ", "")
-    # Allow only digits, operators, parentheses, decimal point
-    if not re.match(r'^[\d+\-*/().]+$', expression):
+    # Allow only digits, operators, parentheses, decimal point, space
+    if not re.match(r'^[\d+\-*/(). ]+$', expression):
         return "Error"
     try:
         result = eval(expression)
